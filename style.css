@@ -1,0 +1,291 @@
+/********************************************************
+ * Styling for a form with validation
+ * 
+ * @author (Anyanwu Benedict Chuwkwuemeka)
+ * @version 0.01
+ ********************************************************/
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scrollbar-width: thin;
+    scrollbar-color: var(--bcg-handle) var(--bcg-trpnt);
+}
+
+html:root
+{
+    --bcg-base: #c5efd5;
+    --bcg-bright: #ffffff;
+    --bcg-btn: #3dbd5b;
+    --bcg-dark: #000000;
+    --bcg-handle: #8ac998;
+    --bcg-shade: #000000c3;
+    --bcg-trpnt: #00000000;
+    --bcg-white: #eafff2;
+    --font-clr: #309b4e;
+    --font-shadow: #305e4750;
+    --warn-clr: #b20202;
+    --transition-flow: 250ms;
+    --transition-delay: 100ms;
+    --item_max_w: 40rem;
+    --item_bdr_rad: 0.625rem;
+    --inp_h: 2.5rem;
+    --icon_size: 1.875rem;
+}
+
+html
+{
+    background-color: var(--bcg-base);
+    scroll-behavior: smooth;
+}
+
+body
+{
+    font-family: 'Poppins', sans-serif;
+    min-height: 100svh;
+    min-height: 100vh;
+    background-color: var(--bcg-base);
+}
+
+@supports(-webkit-tap-highlight-color: var(--bcg-trpnt))
+{
+    body
+    {
+        -webkit-tap-highlight-color: var(--bcg-trpnt);
+    }
+}
+
+button, input
+{
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--bcg-trpnt);
+    outline: none;
+    border: none;
+}
+
+button:active, 
+label:active
+{
+    scale: 0.975;
+}
+
+::-moz-selection
+{
+    background: var(--bcg-btn);
+    color: var(--bcg-bright);
+}
+
+::selection
+{
+    background: var(--bcg-btn);
+    color: var(--bcg-bright);
+}
+
+
+.wrapper
+{
+    width: 100%;
+    max-width: var(--item_max_w);
+    margin: 0 auto;
+    padding: 2rem 0.625rem;
+}
+
+.hdr
+{
+    width: 100%;
+    margin-bottom: 1rem;
+    color: var(--bcg-dark);
+    text-align: center;
+}
+
+.form_cls
+{
+    width: 100%;
+    padding: 1rem;
+    border-radius: var(--item_bdr_rad);
+    box-shadow: inset 0 0 0.5rem 0.125rem var(--font-shadow);
+    background-color: var(--bcg-white);
+}
+
+.form_cls .bdr
+{
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.bdr .sect
+{
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    color: var(--font-clr);
+}
+
+.sect:not(:first-child)
+{
+    margin-top: 0.625rem;
+}
+
+.sect .ttl
+{
+    width: 100%;
+    font-size: 1rem;
+}
+
+.sect .box
+{
+    position: relative;
+    width: 100%;
+    height: var(--inp_h);
+    margin: 0.25rem 0;
+    border-radius: var(--item_bdr_rad);
+    box-shadow: inset 0 0 0.25rem 0.0625rem var(--font-shadow);
+    background-color: var(--bcg-trpnt);
+    overflow: hidden;
+    transition: all var(--transition-flow) ease-in-out;
+}
+
+.box::before
+{
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: var(--item_bdr_rad);
+    box-shadow: inset 0 0 0.25rem 0.0625rem var(--font-shadow);
+    background-color: var(--bcg-trpnt);
+    opacity: 0;
+    overflow: hidden;
+    transition: all var(--transition-flow) ease-in-out;
+    pointer-events: none;
+}
+
+.sect:has( .inp_cls:autofill) .box::before
+{
+    opacity: 1;
+}
+
+.sect:has( .warn.active) .box
+{
+    box-shadow: inset 0 0 0.25rem 0.0625rem var(--warn-clr);
+}
+
+.box .inp_cls
+{
+    width: 100%;
+    height: 100%;
+    padding: 0.125rem 0.5rem;
+    color: var(--bcg-dark);
+    transition: all var(--transition-flow) ease-in-out;
+}
+
+.inp_cls::placeholder
+{
+    opacity: 0.65;
+}
+
+.sect:has( .warn.active) .inp_cls,
+.sect:has( .warn.active) .inp_cls::placeholder
+{
+    color: var(--warn-clr);
+}
+
+.inp_cls[type="password"]
+{
+    padding-right: calc((var(--icon_size) + 0.5rem));
+}
+
+.box:has(.pwd_inp_fld) .pw_tgl
+{
+    position: absolute;
+    top: 50%;
+    right: calc((0.5rem * 0.70));
+    width: var(--icon_size);
+    height: var(--icon_size);
+    display: none;
+    place-items: center;
+    background-color: var(--bcg-trpnt);
+    opacity: 0.75;
+    transform: translateY(-50%);
+    cursor: pointer;
+}
+
+.box:has(.pwd_inp_fld) .pw_tgl.active
+{
+    display: grid;
+}
+
+.pw_tgl .pw_icon
+{
+    width: 70%;
+    height: 70%;
+}
+
+.pw_off
+{
+    display: none;
+}
+
+.pw_tgl[visibility="on"] .pw_on
+{
+    display: none;
+}
+
+.pw_tgl[visibility="on"] .pw_off
+{
+    display: block;
+}
+
+.pw_icon .pw_svg
+{
+    width: 100%;
+    height: 100%;
+    fill: var(--bcg-btn);
+}
+
+.sect .warn
+{
+    width: 100%;
+    display: none;
+    color: var(--warn-clr);
+    font-size: 0.75rem;
+    transition: all var(--transition-flow) ease-in-out;
+}
+
+.warn.active
+{
+    display: block;
+}
+
+.form_btn
+{
+    width: 100%;
+    padding: 0.3125rem 1rem;
+    font-size: 1rem;
+    font-weight: 600;
+    border-radius: var(--item_bdr_rad);
+    box-shadow: 0 0 0.25rem 0.125rem var(--font-shadow);
+    transition: all var(--transition-flow) ease-in-out;
+    cursor: pointer;
+}
+
+.form_btn.sbmt_btn
+{
+    margin-top: 1rem;
+    color: var(--bcg-white);
+    background-color: var(--bcg-btn);
+}
+
+.form_btn.reset_btn
+{
+    margin-top: 0.75rem;
+    color: var(--bcg-btn);
+    border: 0.125rem solid var(--bcg-btn);
+}
+
