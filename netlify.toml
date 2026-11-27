@@ -1,6 +1,6 @@
 [[redirects]]
-  from = "https://ac-search-engine-clone.netlify.app/*"
-  to = "https://lets-search.abcx.fyi/:splat"
+  from = "https://ac-form-w-validation.netlify.app/*"
+  to = "https://form-w.abcx.fyi/:splat"
   status = 301
   force = true
 [[headers]]
